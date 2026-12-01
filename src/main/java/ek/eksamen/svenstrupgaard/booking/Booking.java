@@ -2,7 +2,9 @@ package ek.eksamen.svenstrupgaard.booking;
 
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Min;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
@@ -11,11 +13,15 @@ import java.time.LocalDateTime;
 class Booking {
 
     // Mangler:
-    // KundeID
+    // Bookings Noter
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer bookingID;
+
+    @ManyToOne
+    @JoinColumn(name = "kunde_id", nullable = false)
+    private Kunde kunde;
 
     @Column(nullable = false)
     private LocalDate datoStart;
@@ -32,6 +38,7 @@ class Booking {
     private Anledning anledning;
 
     @Column(nullable = false)
+    @Min(1)
     private Integer antalGaester;
 
     @Column(length = 1000)
@@ -39,7 +46,7 @@ class Booking {
 
     private Integer antalVaerelser;
 
-    private Integer aftaltPris;
+    private BigDecimal aftaltPris;
 
     @Column(nullable = false, updatable = false)
     private LocalDateTime createdAt;
@@ -129,11 +136,11 @@ class Booking {
         this.antalVaerelser = antalVaerelser;
     }
 
-    public Integer getAftaltPris() {
+    public BigDecimal getAftaltPris() {
         return aftaltPris;
     }
 
-    public void setAftaltPris(Integer aftaltPris) {
+    public void setAftaltPris(BigDecimal aftaltPris) {
         this.aftaltPris = aftaltPris;
     }
 
