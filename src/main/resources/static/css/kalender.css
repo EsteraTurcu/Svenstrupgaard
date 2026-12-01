@@ -1,0 +1,25 @@
+#kalender { max-width: 420px; font-family: sans-serif; }
+
+#kalender-ugedage,
+#kalender-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+}
+#kalender-ugedage div { text-align: center; font-weight: bold; }
+
+.day {
+    aspect-ratio: 1;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background: #fff;
+    cursor: pointer;
+}
+.day.empty { border: none; background: none; cursor: default; }
+.day:hover:not(:disabled):not(.empty) { background: #eef; }
+
+.day.occupied { background: #ddd; color: #888; text-decoration: line-through; cursor: not-allowed; }
+.day.in-range { background: #cfe3ff; }
+.day.start, .day.end { background: #2563eb; color: #fff; }
+
+#kalender-besked { color: #b00020; min-height: 1.2em; }
