@@ -24,7 +24,7 @@ const state = {
     viewMonth: today.getMonth(), // 0-based: 11 = december
     startDate: null, //"2026-12-03"
     endDate: null,
-    occupied: new Set(["2026-12-10", "2026-12-11", "2026-12-24"]) //Mock for nu
+    occupied: new Set(["2026-12-10", "2026-12-11", "2026-12-24"]) //Mock for nu  // Recieves dates that are occupied when
 };
 
 // Date helpers =========================
