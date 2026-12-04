@@ -7,7 +7,17 @@
 </head>
 <body>
     <div id="kalender"> <!-- Dette er den del der skal over i formularen -->
-        <h2 id="kalender-titel"></h2>
+        <div id="kalender-header">
+            <button type="button" id="kalender-forrige" aria-label="Forrige måned">&#8249;</button>
+            <button type="button" id="kalender-titel"></button>
+            <button type="button" id="kalender-naeste" aria-label="Næste måned">&#8250;</button>
+        </div>
+
+        <div id="kalender-vaelger" hidden>
+            <select id="vaelg-maaned"></select>
+            <select id="vaelg-aar"></select>
+        </div>
+
         <div id="kalender-ugedage"></div>
         <div id="kalender-grid"></div>
         <p id="kalender-besked" role="alert"></p>
