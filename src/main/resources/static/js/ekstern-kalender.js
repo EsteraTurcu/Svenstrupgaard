@@ -22,9 +22,9 @@ const yearSelect = document.getElementById("vaelg-aar");
 const state = {
     viewYear: today.getFullYear(),
     viewMonth: today.getMonth(), // 0-based: 11 = december
-    startDate: null, //"2026-12-03"
+    startDate: null, // "2026-12-03"
     endDate: null,
-    occupied: new Set(["2026-12-10", "2026-12-11", "2026-12-24"]) //Mock for nu  // Recieves dates that are occupied when
+    occupied: new Set() // Filled by load occupied
 };
 
 // Date helpers =========================
@@ -216,6 +216,23 @@ function getSelection() {
     return {startDate: state.startDate, endDate: state.endDate};
 }
 
+// Fetching data ==========================
+
+//Fetches occupied dates from the backend and re-renders
+async function loadOccupied() {
+    try {
+        const response = await fetch("/api/bookinger/optagede-datoer");
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const data = await response.json();
+        state.occupied = new Set(data.optagedeDatoer);
+    } catch (error) {
+        console.error("kunne ikke hente optagede datoer:", error);
+        document.getElementById("kalender-besked").textContent =
+            "Kunne ikke hente optagede datoer. Prøv igen senere.";
+    }
+    render();
+}
+
 // Eventlisteners ==============================
 
 document.getElementById("kalender-forrige").addEventListener("click", () => changeMonth(-1));
@@ -240,3 +257,4 @@ document.getElementById("kalender-grid").addEventListener("click", (e) => {
 // Initial render ===========================
 
 render();
+loadOccupied();
