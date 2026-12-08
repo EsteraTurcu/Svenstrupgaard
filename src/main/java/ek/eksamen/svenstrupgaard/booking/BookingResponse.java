@@ -12,7 +12,7 @@ record BookingResponse(
         Anledning anledning,
         Integer antalGaester,
         String kundeBesked,
-        int antalVaerelser,
+        Integer antalVaerelser,
         BigDecimal aftaltPris,
 
         List<LocalDate> bookingDatoer,

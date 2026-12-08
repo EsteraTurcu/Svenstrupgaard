@@ -72,14 +72,4 @@ class BookingService implements BookingApi {
 
         return responses;
     }
-
-
-    static List<LocalDate> getAllDays(Booking booking) {
-        return Stream.iterate(
-                        booking.getDatoStart(),
-                        date -> !date.isAfter(booking.getDatoSlut()),
-                        date -> date.plusDays(1)
-                )
-                .toList();
-    }
 }
