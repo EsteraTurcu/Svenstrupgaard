@@ -1,0 +1,63 @@
+#kalender { max-width: 420px; font-family: sans-serif; }
+
+/* Header with arrows and title */
+#kalender-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+#kalender-titel {
+    background: none;
+    border: none;
+    font-size: 1.25rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+#kalender-forrige, #kalender-naeste {
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background: #fff;
+    font-size: 1.25rem;
+    padding: 0 12px;
+    cursor: pointer;
+}
+#kalender-forrige:disabled, #kalender-naeste:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+/* Weekdays and day grid */
+#kalender-ugedage,
+#kalender-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+}
+#kalender-ugedage div { text-align: center; font-weight: bold; }
+
+/* Day cards. The order of the rules below matters: later rules win */
+.day {
+    aspect-ratio: 1;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background: #fff;
+    cursor: pointer;
+}
+.day:hover:not(:disabled) { background: #eef; }
+
+/* Days from the previous/next month */
+.day.other-month { background: #f5f5f5; color: #999; }
+
+/* Occupied days */
+.day.occupied { background: #ddd; color: #888; text-decoration: line-through; cursor: not-allowed; }
+
+/* Past dates and dates beyond the 3 year limit */
+.day.unavailable { background: #eee; color: #aaa; cursor: not-allowed; }
+
+/* Selection */
+.day.in-range { background: #cfe3ff; }
+.day.start, .day.end { background: #2563eb; color: #fff; }
+
+/* Message and picker */
+#kalender-besked { color: #b00020; min-height: 1.2em; }
