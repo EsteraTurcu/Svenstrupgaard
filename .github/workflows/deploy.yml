@@ -1,14 +1,14 @@
 name: Publish Docker image to GHCR
 
 on:
+  # Når der kommer nye commits til main, starter workflowet.
   push:
     branches:
       - main
-  # Gør det muligt at starte publiceringen manuelt fra GitHub Actions.
-  #kan bruges hvis vi nu evt vil lave en ny docker image, så kan du også starte workflowet manuelt.
-  
-workflow_dispatch:
-#bare hvilke rettigheder vi giver workflowet, her skal den have adgang til at publicere pakken i GHCR.
+
+  # Gør det muligt at starte manuelt fra GitHub Actions.
+  workflow_dispatch:
+
 permissions:
   contents: read
 
@@ -44,7 +44,7 @@ jobs:
         uses: docker/metadata-action@v5
         with:
           images: ${{ steps.image.outputs.name }}
-          # Opret tags for branch, commit-SHA og latest på main.
+         
           tags: |
             type=ref,event=branch
             type=sha,prefix=sha-
