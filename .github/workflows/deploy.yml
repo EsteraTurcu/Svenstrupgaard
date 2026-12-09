@@ -7,7 +7,7 @@ on:
   # Gør det muligt at starte publiceringen manuelt fra GitHub Actions.
   #kan bruges hvis vi nu evt vil lave en ny docker image, så kan du også starte workflowet manuelt.
   
-  workflow_dispatch:
+workflow_dispatch:
 #bare hvilke rettigheder vi giver workflowet, her skal den have adgang til at publicere pakken i GHCR.
 permissions:
   contents: read
