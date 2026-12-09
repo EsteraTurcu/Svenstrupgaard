@@ -1,68 +1,59 @@
-
-name: Build and package
+name: Publish Docker image to GHCR
 
 on:
-
-  push:
+  #Når der kommer nye commits til main, så skal woekflowet gå i gang.
     branches:
       - main
- 
-  pull_request:
-    branches:
-      - main
-  # Gør det muligt at starte workflowet manuelt fra GitHub Actions.
+  # Gør det muligt at starte publiceringen manuelt fra GitHub Actions.
+  #kan bruges hvis vi nu evt vil lave en ny docker image, så kan du også starte workflowet manuelt.
+  
   workflow_dispatch:
+#bare hvilke rettigheder vi giver workflowet, her skal den have adgang til at publicere pakken i GHCR.
+permissions:
+  contents: read
 
 jobs:
-  build:
-    # Hvert workflow-kørsel får en ren Ubuntu-maskine.
+  publish:
+    name: Build and push image to GHCR
     runs-on: ubuntu-latest
-
-    # Midlertidig MySQL-database til workflowets tests.
-    services:
-      mysql:
-        image: mysql:8.4
-        env:
-          
-          MYSQL_ROOT_PASSWORD: root
-          MYSQL_DATABASE: svenstrupgaard
-        ports:
-          - 3306:3306
-        # Vent, indtil MySQL er klar, før bygningen starter.
-        options: >-
-          --health-cmd="mysqladmin ping --silent"
-          --health-interval=10s
-          --health-timeout=5s
-          --health-retries=10
-
-    # Spring Boot bruger disse værdier til at forbinde til testdatabasen.
-    env:
-      DB_URL: jdbc:mysql://127.0.0.1:3306/svenstrupgaard
-      DB_USERNAME: root
-      DB_PASSWORD: root
+    permissions:
+      contents: read
+      packages: write
 
     steps:
-   
       - name: Check out source
         uses: actions/checkout@v4
 
-      # Installer Java 21
-      - name: Set up Java
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '21'
-          cache: maven
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
 
-      # Kompiler projektet og kør testene. Fejl stopper workflowet.
-      - name: Build and test
-        run: ./mvnw --batch-mode --no-transfer-progress verify
-
-      # Gemmerg den byggede JAR som et downloadbart GitHub Actions-artifact.
-      
-      - name: Upload executable JAR
-        uses: actions/upload-artifact@v4
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
         with:
-          name: svenstrupgaard
-          path: target/*.jar
-          if-no-files-found: error
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set lowercase image name
+        id: image
+        # GHCR kræver et image-navn med små bogstaver.
+        run: echo "name=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_OUTPUT"
+
+      - name: Extract image metadata
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ steps.image.outputs.name }}
+          # Opret tags for branch, commit-SHA og latest på main.
+          tags: |
+            type=ref,event=branch
+            type=sha,prefix=sha-
+            type=raw,value=latest,enable=${{ github.ref == 'refs/heads/main' }}
+
+      - name: Build and push Docker image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
