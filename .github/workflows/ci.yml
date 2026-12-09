@@ -1,0 +1,59 @@
+# Kører CI-kontroller, når en pull request åbnes eller opdateres ved main.
+name: CI
+
+on:
+  pull_request:
+    branches:
+      - main
+
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    # GitHub stiller en ren Ubuntu-maskine til rådighed for hver workflow-kørsel.
+    runs-on: ubuntu-latest
+
+
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: svenstrupgaard
+        ports:
+          - 3306:3306
+        #MySQL er ikke startet, så derfor er der sat en healthcheck på,
+        # som venter med at køre testene, indtil MySQL er klar.
+        options: >-
+          --health-cmd="mysqladmin ping --silent"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+
+    # Forbindelsesoplysninger til den midlertidige database.
+    # Navnene matcher placeholders i application.properties.
+    env:
+      DB_URL: jdbc:mysql://127.0.0.1:3306/svenstrupgaard
+      DB_USERNAME: root
+      DB_PASSWORD: root
+
+    steps:
+
+      - name: Hent kode
+        uses: actions/checkout@v4
+
+      # Installer Java 21
+      - name: Opsæt Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      # Gør Maven-wrapperen kørbar og kører testene.
+      - name: Kør tests og byg projekt
+        run: |
+          chmod +x mvnw
+          ./mvnw --batch-mode --no-transfer-progress verify
