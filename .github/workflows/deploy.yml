@@ -1,9 +1,8 @@
 name: Publish Docker image to GHCR
 
 on:
-  #Når der kommer nye commits til main, så skal woekflowet gå i gang.
- push:
- branches:
+  push:
+    branches:
       - main
   # Gør det muligt at starte publiceringen manuelt fra GitHub Actions.
   #kan bruges hvis vi nu evt vil lave en ny docker image, så kan du også starte workflowet manuelt.
