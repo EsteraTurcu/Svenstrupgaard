@@ -79,12 +79,12 @@ VALUES
     4,
     '2027-10-02',
     '2027-10-03',
-    'AFVIST',
+    'DEPOSITUM_MODTAGET',
     'FAMILIEFEST',
     35,
     'Vi vil gerne afholde en familiefest med mulighed for overnatning.',
     6,
-    NULL,
+    20000,
     NOW(),
     NOW()
 );
