@@ -1,0 +1,68 @@
+
+name: Build and package
+
+on:
+
+  push:
+    branches:
+      - main
+ 
+  pull_request:
+    branches:
+      - main
+  # Gør det muligt at starte workflowet manuelt fra GitHub Actions.
+  workflow_dispatch:
+
+jobs:
+  build:
+    # Hvert workflow-kørsel får en ren Ubuntu-maskine.
+    runs-on: ubuntu-latest
+
+    # Midlertidig MySQL-database til workflowets tests.
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: svenstrupgaard
+        ports:
+          - 3306:3306
+        # Vent, indtil MySQL er klar, før bygningen starter.
+        options: >-
+          --health-cmd="mysqladmin ping --silent"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+
+    # Spring Boot bruger disse værdier til at forbinde til testdatabasen.
+    env:
+      DB_URL: jdbc:mysql://127.0.0.1:3306/svenstrupgaard
+      DB_USERNAME: root
+      DB_PASSWORD: root
+
+    steps:
+   
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      # Installer Java 21
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      # Kompiler projektet og kør testene. Fejl stopper workflowet.
+      - name: Build and test
+        run: ./mvnw --batch-mode --no-transfer-progress verify
+
+      # Gemmerg den byggede JAR som et downloadbart GitHub Actions-artifact.
+      
+      - name: Upload executable JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: svenstrupgaard
+          path: target/*.jar
+          if-no-files-found: error
