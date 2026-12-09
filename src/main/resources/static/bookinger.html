@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <title>Bookingsoverblik</title>
+</head>
+
+<body>
+<section id="Liste over bookinger">
+    <ul id="booking-list"></ul>
+</section>
+
+<template id="booking-template">
+    <li class="booking.card">
+    <ul>
+        <li>Anledning:<span class="booking.anledning"></span></li>
+        <li>Navn:<span class="booking.navn"></span></li>
+        <li>Event dato:<span class="booking.dato"></span></li>
+        <li>Antal gæster:<span class="booking.gæster"></span></li>
+        <li>Aftalt pris:<span class="booking.pris"></span></li>
+    </ul> </li>
+
+</template>
+
+<script src="/js/bookingoverblik.js"></script>
+</body>
+
+</html>
