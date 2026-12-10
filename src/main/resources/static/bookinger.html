@@ -6,6 +6,36 @@
 </head>
 
 <body>
+<div>
+    <h1>Bookingsoverblik</h1>
+</div>
+
+<div class="filter-bar">
+    <label for="filter-anledning">Søg efter Anledning</label>
+    <select id="filter-anledning">
+        <option value="">Alle anledninger</option>
+        <option value="FØDSELSDAG">FØDSELSDAG</option>
+        <option value="KONFERENCE">KONFERENCE</option>
+        <option value="KONFIRMATION">KONFIRMATION</option>
+        <option value="POLTERABEND">POLTERABEND</option>
+        <option value="FAMILIEFEST">FAMILIEFEST</option>
+        <option value="KONFIRMATION">KONFIRMATION</option>
+        <option value="FIRMAFEST">FIRMAFEST</option>
+        <option value="BRYLLUP">BRYLLUP</option>
+        <option value="ANDET">ANDET</option>
+    </select>
+
+    <label for="filter-navn">Søg efter navn</label>
+    <input type="text" id="filter-navn" placeholder="Søg efter navn">
+
+    <label for="filter-dato">Søg efter dato</label>
+    <input type="date" id="filter-dato">
+
+    <label for="filter-service">Søg efter service</label>
+    <input type="text" id="filter-service">
+
+</div>
+
 <section id="Liste over bookinger">
     <ul id="booking-list"></ul>
 </section>
