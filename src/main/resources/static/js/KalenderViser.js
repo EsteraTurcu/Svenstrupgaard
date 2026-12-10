@@ -1,4 +1,4 @@
-const today = new Date();
+
 
 // Indexing current month into number of months since year 0 month 0
 const MIN_INDEX = today.getFullYear() * 12 + today.getMonth();
@@ -8,70 +8,51 @@ const MONTH_NAMES = ["Januar","Februar","Marts","April","Maj","Juni",
     "Juli","August","September","Oktober","November","December"];
 const WEEKDAYS = ["Man","Tir","Ons","Tor","Fre","Lør","Søn"];
 
-// Selected year and month for kalender navigation (Current view)
-const monthSelect = document.getElementById("vaelg-maaned");
-const yearSelect = document.getElementById("vaelg-aar");
 
 const navigationState = {
     viewYear: today.getFullYear(),
     viewMonth: today.getMonth() // 0-based: 11 = december
 };
 
-// Date helpers =========================
-
-// padStart er en funktion som sætter en minimums længde på
-// en string, og fylder den med "" i starten hvis den ikke er lang nok
-function pad(n) {return String(n).padStart(2, "0");}
-
-// "YYYY-MM-DD" (month 0-based)
-export function toIso(year, month, day) {
-    return `${year}-${pad(month + 1)}-${pad(day)}`;
-}
-
-// Laver ISO dato format til dansk daglig brugs format
-export function toDanish(iso) {
-    if (!iso) return "-";
-    const [y, m, d] = iso.split("-");
-    return `${d}-${m}-${y}`;
-}
-
-function daysInMonth(year, month) {
-    return new Date(year, month + 1, 0).getDate();
-}
-
-// Returns 0 if monday and 6 if sunday
-function firstWeekdayOfMonth(year, month) {
-    return (new Date(year, month, 1).getDay() + 6) % 7;
-}
-
 // Render =================================
 
-export function render({renderDay, onDayClick}) {
+export function createCalendar({
+                                   grid,
+                                   title,
+                                   monthSelect,
+                                   yearSelect,
+                                   previousButton,
+                                   nextButton,
+                                   weekdaysContainer,
+                                   renderDay,
+                                   onDayClick
+                               }) {
+    const today = new Date();
+
     const { viewYear, viewMonth } = navigationState;
     const viewIndex = viewYear * 12 + viewMonth;
 
     // Writes the title
-    document.getElementById("kalender-titel").textContent =
-        `${MONTH_NAMES[viewMonth]} ${viewYear}`;
+    title.textContent = `${MONTH_NAMES[viewMonth]} ${viewYear}`;
 
     // Disables navigation arrows if they pass previous or 3 year limit
-    document.getElementById("kalender-forrige").disabled = viewIndex <= MIN_INDEX;
-    document.getElementById("kalender-naeste").disabled = viewIndex >= MAX_INDEX;
+    previousButton.disabled = viewIndex <= MIN_INDEX;
+    nextButton.disabled = viewIndex >= MAX_INDEX;
 
     // Adds the available years and months to the year and month picker
-    fillPicker();
+    fillPicker(); //TODO
 
     // Draws the weekday names
-    const weekdays = document.getElementById("kalender-ugedage");
-    weekdays.innerHTML = "";
+    weekdaysContainer.innerHTML = "";
     WEEKDAYS.forEach(name => {
+
         const el = document.createElement("div");
         el.textContent = name;
-        weekdays.appendChild(el);
+        weekdaysContainer.appendChild(el);
     });
 
+
     // Clears grid
-    const grid = document.getElementById("kalender-grid");
     grid.innerHTML = "";
 
     // Number of cells before the 1st, and total cells so the last week is full
@@ -107,12 +88,15 @@ export function render({renderDay, onDayClick}) {
 
         card.dataset.date = iso;
 
-       /* if (typeof onDayClick === "function") {
+        // Css classes
+        if (date.getMonth() !== viewMonth) card.classList.add("other-month");
+
+        if (typeof onDayClick === "function") {
 
             card.addEventListener("click", () => {
                 onDayClick(date, iso, card);
             });
-        }*/
+        }
 
 
         // Add to the end of the grid item
@@ -162,4 +146,24 @@ export function render({renderDay, onDayClick}) {
         index = Math.min(Math.max(index, MIN_INDEX), MAX_INDEX);
         goToMonth(Math.floor(index / 12), index % 12);
     }
+
+
+// Eventlisteners ==============================
+    previousButton.addEventListener("click", () => changeMonth(-1));
+    nextButton.addEventListener("click", () => changeMonth(1));
+
+    title.addEventListener("click", () => {
+        const picker = document.getElementById("kalender-vaelger");
+        picker.hidden = !picker.hidden;
+    });
+
+    monthSelect.addEventListener("change", onPickerChange);
+    yearSelect.addEventListener("change", onPickerChange);
+
+    grid.addEventListener("click", (e) => {
+        const card = e.target.closest(".day");
+        if (!card || card.disabled || !card.dataset.date) return;
+        handleDayClick(card.dataset.date);
+    });
+
 }
