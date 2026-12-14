@@ -1,0 +1,228 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f5f7f5;
+    color: #23332d;
+    font-family: Arial, sans-serif;
+}
+
+.booking-side {
+    width: min(100% - 32px, 760px);
+    margin: 32px auto 64px;
+}
+
+.tilbage-link {
+    color: #315d49;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.side-header {
+    margin: 28px 0 24px;
+}
+
+.overlinje {
+    margin: 0 0 8px;
+    color: #52705f;
+    font-size: .85rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+}
+
+h1, h2 {
+    margin-top: 0;
+}
+
+.side-header h1 {
+    margin-bottom: 8px;
+    font-size: clamp(1.8rem, 5vw, 2.5rem);
+}
+
+.side-header > p:last-child,
+.hjaelpetekst {
+    color: #5d6c64;
+    line-height: 1.5;
+}
+
+.booking-panel {
+    margin-bottom: 20px;
+    padding: 24px;
+    border: 1px solid #e0e7e1;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 4px 16px #20352a0a;
+}
+
+.booking-panel h2 {
+    margin-bottom: 8px;
+    font-size: 1.25rem;
+}
+
+.hjaelpetekst {
+    margin-top: 0;
+}
+
+#kalender {
+    max-width: 420px;
+    margin: 20px auto;
+}
+
+#kalender-titel {
+    color: #23332d;
+}
+
+.dato-valg {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 32px;
+    padding-top: 8px;
+}
+
+.dato-valg p {
+    margin: 0;
+}
+
+.dato-valg strong {
+    margin-left: 6px;
+    color: #315d49;
+}
+
+.formular-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.formular-grid label {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    color: #33463b;
+    font-size: .95rem;
+    font-weight: 700;
+}
+
+.formular-grid input,
+.formular-grid select,
+.formular-grid textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid #cbd6ce;
+    border-radius: 6px;
+    background: #fff;
+    color: #23332d;
+    font: inherit;
+}
+
+.formular-grid textarea {
+    resize: vertical;
+}
+
+.formular-grid input:focus,
+.formular-grid select:focus,
+.formular-grid textarea:focus {
+    outline: 2px solid #6b947a;
+    outline-offset: 1px;
+}
+
+.ekstra-ydelser {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    margin: 0;
+    padding: 14px;
+    border: 1px solid #cbd6ce;
+    border-radius: 6px;
+}
+
+.ekstra-ydelser legend {
+    padding: 0 6px;
+    color: #33463b;
+    font-weight: 700;
+}
+
+.formular-grid .ekstra-ydelser label {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 7px;
+    font-weight: 400;
+}
+
+.ekstra-ydelser input {
+    width: auto;
+    min-height: auto;
+    margin: 0;
+    accent-color: #315d49;
+}
+
+.fuld-bredde {
+    grid-column: 1 / -1;
+}
+
+.valgfri {
+    color: #748078;
+    font-size: .85rem;
+    font-weight: 400;
+}
+
+.send-knap {
+    min-height: 48px;
+    margin-top: 22px;
+    padding: 0 20px;
+    border: 0;
+    border-radius: 6px;
+    background: #315d49;
+    color: #fff;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 700;
+}
+
+.send-knap:hover:not(:disabled) {
+    background: #244a38;
+}
+
+.send-knap:disabled {
+    cursor: wait;
+    opacity: .7;
+}
+
+#booking-besked {
+    min-height: 1.4em;
+    margin-bottom: 0;
+    line-height: 1.45;
+}
+
+#booking-besked.succes {
+    color: #24633d;
+}
+
+#booking-besked.fejl {
+    color: #a32626;
+}
+
+@media (max-width: 560px) {
+    .booking-side {
+        width: min(100% - 20px, 760px);
+        margin-top: 20px;
+    }
+
+    .booking-panel {
+        padding: 18px 14px;
+    }
+
+    .formular-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .fuld-bredde {
+        grid-column: auto;
+    }
+}

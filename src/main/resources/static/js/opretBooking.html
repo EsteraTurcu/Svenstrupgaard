@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Opret booking | Svenstrupgaard</title>
+    <link rel="stylesheet" href="../css/kalender.css">
+    <link rel="stylesheet" href="../css/booking.css">
+</head>
+<body>
+    <main class="booking-side">
+        <a class="tilbage-link" href="../index.html">Til forsiden</a>
+        <header class="side-header">
+            <p class="overlinje">Svenstrupgaard</p>
+            <h1>Send en bookingforespørgsel</h1>
+            <p>Vælg en periode i kalenderen, og fortæl os lidt om dit arrangement.</p>
+        </header>
+
+        <form id="booking-form">
+            <section class="booking-panel" aria-labelledby="dato-overskrift">
+                <h2 id="dato-overskrift">1. Vælg datoer</h2>
+                <p class="hjaelpetekst">Klik på en dag for at vælge startdato. Klik derefter på en senere dag for at vælge slutdato. En enkelt dag kan også vælges.</p>
+                <div id="kalender">
+                    <div id="kalender-header">
+                        <button type="button" id="kalender-forrige" aria-label="Forrige måned">&#8249;</button>
+                        <button type="button" id="kalender-titel" aria-expanded="false"></button>
+                        <button type="button" id="kalender-naeste" aria-label="Næste måned">&#8250;</button>
+                    </div>
+                    <div id="kalender-vaelger" hidden>
+                        <select id="vaelg-maaned" aria-label="Vælg måned"></select>
+                        <select id="vaelg-aar" aria-label="Vælg år"></select>
+                    </div>
+                    <div id="kalender-ugedage"></div>
+                    <div id="kalender-grid"></div>
+                    <p id="kalender-besked" role="alert"></p>
+                </div>
+                <div class="dato-valg">
+                    <p>Startdato <strong id="start-text">-</strong></p>
+                    <p>Slutdato <strong id="slut-text">-</strong></p>
+                </div>
+            </section>
+
+            <section class="booking-panel" aria-labelledby="kontakt-overskrift">
+                <h2 id="kontakt-overskrift">2. Dine oplysninger</h2>
+                <div class="formular-grid">
+                    <label class="fuld-bredde">Navn
+                        <input name="kundeNavn" type="text" maxlength="100" autocomplete="name" required>
+                    </label>
+                    <label>E-mail
+                        <input name="kundeEmail" type="email" maxlength="254" autocomplete="email" required>
+                    </label>
+                    <label>Telefon
+                        <input name="kundeTelefon" type="tel" maxlength="20" autocomplete="tel" required>
+                    </label>
+                    <label>Anledning
+                        <select name="anledning" required>
+                            <option value="">Vælg anledning</option>
+                            <option value="BRYLLUP">Bryllup</option>
+                            <option value="FIRMAFEST">Firmafest</option>
+                            <option value="FAMILIEFEST">Familiefest</option>
+                            <option value="POLTERABEND">Polterabend</option>
+                            <option value="KONFIRMATION">Konfirmation</option>
+                            <option value="KONFERENCE">Konference</option>
+                            <option value="FØDSELSDAG">Fødselsdag</option>
+                            <option value="ANDET">Andet</option>
+                        </select>
+                    </label>
+                    <label>Antal gæster
+                        <input name="antalGaester" type="number" min="1" step="1" required>
+                    </label>
+                    <label>Antal værelser <span class="valgfri">(valgfrit)</span>
+                        <input name="antalVaerelser" type="number" min="0" step="1">
+                    </label>
+                    <label class="fuld-bredde">Besked <span class="valgfri">(valgfrit)</span>
+                        <textarea name="kundeBesked" maxlength="1000" rows="4" placeholder="Fortæl gerne mere om jeres arrangement"></textarea>
+                    </label>
+                    <fieldset class="fuld-bredde ekstra-ydelser">
+                        <legend>Ekstra ydelser <span class="valgfri">(valgfrit)</span></legend>
+                        <label><input type="checkbox" name="ekstraYdelser" value="OPPYNTNING"> Oppyntning</label>
+                        <label><input type="checkbox" name="ekstraYdelser" value="BORDDAEKNING"> Borddækning</label>
+                        <label><input type="checkbox" name="ekstraYdelser" value="BLOMSTER"> Blomster</label>
+                        <label><input type="checkbox" name="ekstraYdelser" value="RENGOERING"> Rengøring</label>
+                    </fieldset>
+                </div>
+                <button class="send-knap" type="submit">Send bookingforespørgsel</button>
+                <p id="booking-besked" role="status" aria-live="polite"></p>
+            </section>
+        </form>
+    </main>
+    <script src="ekstern-kalender.js"></script>
+    <script src="opretBooking.js"></script>
+</body>
+</html>
