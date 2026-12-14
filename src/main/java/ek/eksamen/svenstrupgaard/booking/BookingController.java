@@ -10,14 +10,18 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/api/bookinger")
 public class BookingController {
 
     private final BookingApi bookingApi;
+    private final BookingService service;
 
-    BookingController(BookingApi bookingApi) {
+    BookingController(BookingApi bookingApi, BookingService service) {
         this.bookingApi = bookingApi;
+        this.service = service;
     }
 
     @GetMapping("/optagede-datoer")
@@ -34,6 +38,12 @@ public class BookingController {
         return ResponseEntity
                 .status(HttpStatus.CREATED)
                 .body(response);
+    }
+
+    @GetMapping("/bookinger")
+    List<BookingResponse> getBookinger() {
+
+        return service.findBookings();
     }
 
 }

@@ -1,12 +1,15 @@
 package ek.eksamen.svenstrupgaard.booking;
 
 import ek.eksamen.svenstrupgaard.tempKalender.OptagedeDatoer;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
-import java.util.HashSet;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Stream;
+import java.util.HashSet;
 
 
 @Service
@@ -60,6 +63,17 @@ class BookingService implements BookingApi {
         */
 
         return new OptagedeDatoer(optagedeDatoer);
+    }
+
+    @Transactional(readOnly = true)
+    List<BookingResponse> findBookings() {
+        List<BookingResponse> responses = new ArrayList<>();
+
+        for (Booking booking : repository.findAll(Sort.by("datoStart"))) {
+            responses.add(BookingMapper.toResponse(booking));
+        }
+
+        return responses;
     }
 
     @Override

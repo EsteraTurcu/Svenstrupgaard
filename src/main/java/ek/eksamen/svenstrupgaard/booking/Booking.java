@@ -12,6 +12,8 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.HashSet;
 import java.util.Set;
+import java.util.List;
+import java.util.stream.Stream;
 
 @Entity
 @Table(name = "booking")
@@ -92,7 +94,25 @@ class Booking {
     }
 
 
+    // finds the dates the events land on
+    List<LocalDate> getAllDays() {
+        return Stream.iterate(
+                        this.getDatoStart(),
+                        date -> !date.isAfter(this.getDatoSlut()),
+                        date -> date.plusDays(1)
+                )
+                .toList();
+    }
 
+    // getters and setter
+
+    public Kunde getKunde() {
+        return kunde;
+    }
+
+    public void setKunde(Kunde kunde) {
+        this.kunde = kunde;
+    }
 
     public Integer getBookingID() {
         return bookingID;
@@ -108,10 +128,6 @@ class Booking {
 
     public void setDatoStart(LocalDate datoStart) {
         this.datoStart = datoStart;
-    }
-
-    public void setKunde(Kunde kunde) {
-        this.kunde = kunde;
     }
 
     public LocalDate getDatoSlut() {
