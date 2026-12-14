@@ -15,12 +15,3 @@ export function toDanish(iso) {
     const [y, m, d] = iso.split("-");
     return `${d}-${m}-${y}`;
 }
-
-export function daysInMonth(year, month) {
-    return new Date(year, month + 1, 0).getDate();
-}
-
-// Returns 0 if monday and 6 if sunday
-export function firstWeekdayOfMonth(year, month) {
-    return (new Date(year, month, 1).getDay() + 6) % 7;
-}

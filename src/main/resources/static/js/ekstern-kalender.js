@@ -1,12 +1,12 @@
-import { createCalendar } from "./KalenderViser.js";
-import * as KalenderKerne from "./KalenderKerne.js";
+import { createCalendar } from "./kalender-viser.js";
+import * as dateHelpers from "./date-helpers.js";
 
 // Constants and limits ====================
 
 // Limits for the calender
 const TODAY = new Date();
-const TODAY_ISO = toIso(TODAY.getFullYear(), TODAY.getMonth(), TODAY.getDate());
-const MAX_ISO = toIso(TODAY.getFullYear() + 3, TODAY.getMonth(), TODAY.getDate());
+const TODAY_ISO = dateHelpers.toIso(TODAY.getFullYear(), TODAY.getMonth(), TODAY.getDate());
+const MAX_ISO = dateHelpers.toIso(TODAY.getFullYear() + 3, TODAY.getMonth(), TODAY.getDate());
 
 // Indexing current month into number of months since year 0 month 0
 const MIN_INDEX = TODAY.getFullYear() * 12 + TODAY.getMonth();
@@ -17,17 +17,8 @@ const startText = document.getElementById("start-text");
 const endText = document.getElementById("slut-text");
 const message = document.getElementById("kalender-besked");
 
-const title = document.getElementById("kalender-titel");
-const picker = document.getElementById("kalender-vaelger");
-
-const monthSelect = document.getElementById("vaelg-maaned");
-const yearSelect = document.getElementById("vaelg-aar");
-
 // State stores the relevant data, so that it doesnt have to be stored on the cards
-// Stores the selected dates
 const state = {
-    viewYear: TODAY.getFullYear(), //TODO
-    viewMonth: TODAY.getMonth(), // 0-based: 11 = december
     startDate: null, // "2026-12-03"
     endDate: null,
     occupied: new Set() // Filled by load occupied
@@ -36,17 +27,20 @@ const state = {
 // Initialisering af fælles kalender
 const calendar = createCalendar({
     grid: document.getElementById("kalender-grid"),
-    title,
-    monthSelect,
-    yearSelect,
+    title: document.getElementById("kalender-titel"),
+    monthSelect: document.getElementById("vaelg-maaned"),
+    yearSelect: document.getElementById("vaelg-aar"),
+    picker: document.getElementById("kalender-vaelger"),
     previousButton: document.getElementById("kalender-forrige"),
     nextButton: document.getElementById("kalender-naeste"),
     weekdaysContainer: document.getElementById("kalender-ugedage"),
     renderDay,
-    onDayClick: handleDayClick
+    onDayClick: handleDayClick,
+    MIN_INDEX: MIN_INDEX,
+    MAX_INDEX: MAX_INDEX
 });
 
-// Render =================================
+// Laver dayCards med logik der kun passer til den eksterne kalender
 
 function renderDay(date, isoDate) {
 
@@ -81,8 +75,8 @@ function renderDay(date, isoDate) {
 
 // Displaying selected dates with danish formatting
 function updateSelectionText() {
-    startText.textContent = toDanish(state.startDate);
-    endText.textContent = toDanish(state.endDate);
+    startText.textContent = dateHelpers.toDanish(state.startDate);
+    endText.textContent = dateHelpers.toDanish(state.endDate);
 }
 
 // resets the selected dates - if we ever need it
@@ -102,16 +96,22 @@ function rangeHasOccupied(start, end) {
 }
 
 // Selection possibilities, always renders after a selection
-function handleDayClick(iso) {
-    const message = document.getElementById("kalender-besked");
-    message.textContent = "";
+function handleDayClick(element) {
+    //Choose what element should be pressed in the grid
+    const card = element.target.closest(".day");
+
+    const iso = card.dataset.date
+
+    if (!card || card.disabled || !card.dataset.date) return;
+
+    clearMessage();
 
     // One day is selected (start = end), so the user can still extend it
     const oneDaySelected = state.startDate && state.startDate === state.endDate;
 
     if (oneDaySelected && iso > state.startDate) {
         if (rangeHasOccupied(state.startDate, iso)) {
-            message.textContent = "Perioden indeholder en optaget dag. Vælg en anden periode.";
+            showMessage("Perioden indeholder en optaget dag. Vælg en anden periode.");
             state.startDate = iso;   // the clicked day becomes a new one-day selection
             state.endDate = iso;
         } else {
@@ -123,7 +123,9 @@ function handleDayClick(iso) {
         state.startDate = iso;
         state.endDate = iso;
     }
-    render();
+
+    updateSelectionText();
+    calendar.renderCalendar();
 }
 
 // Returns selected dates
@@ -143,16 +145,26 @@ async function loadOccupied() {
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const data = await response.json();
         state.occupied = new Set(data.optagedeDatoer);
+
     } catch (error) {
         console.error("kunne ikke hente optagede datoer:", error);
-        document.getElementById("kalender-besked").textContent =
-            "Kunne ikke hente optagede datoer. Prøv igen senere.";
+        showMessage("Kunne ikke hente optagede datoer. Prøv igen senere.")
     }
+
+    console.log(state.occupied)
     calendar.renderCalendar();
 }
 
+function showMessage(text) {
+    message.textContent = text;
+}
 
-// Initial render ===========================
+function clearMessage() {
+    message.textContent = "";
+}
 
-render();
+
+// Opstart ===========================
+
+updateSelectionText();
 loadOccupied();
