@@ -7,7 +7,12 @@ bookingForm.addEventListener("submit", async (event) => {
     bookingMessage.className = "";
     bookingMessage.textContent = "";
 
-    const { startDate, endDate } = window.getBookingDates();
+    const savedDates = sessionStorage.getItem("bookingDates");
+
+    const { startDate, endDate } = savedDates
+        ? JSON.parse(savedDates)
+        : { startDate: null, endDate: null };
+
     if (!startDate || !endDate) {
         bookingMessage.className = "fejl";
         bookingMessage.textContent = "Vælg start- og slutdato i kalenderen først.";
@@ -45,7 +50,7 @@ bookingForm.addEventListener("submit", async (event) => {
         }
 
         const booking = await response.json();
-        window.addBookedDates(startDate, endDate);
+        // window.addBookedDates(startDate, endDate); // Vi skal ikke gøre datoen optaget endnu
         bookingMessage.className = "succes";
         bookingMessage.textContent =
             `Tak! Din bookingforespørgsel nr. ${booking.bookingID} er sendt. Vi kontakter dig snarest.`;

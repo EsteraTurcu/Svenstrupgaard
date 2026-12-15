@@ -171,7 +171,7 @@ h1, h2 {
     font-size: .85rem;
     font-weight: 400;
 }
-
+#fortsaet-booking,
 .send-knap {
     min-height: 48px;
     margin-top: 22px;
@@ -185,10 +185,12 @@ h1, h2 {
     font-weight: 700;
 }
 
+#fortsaet-booking:hover,
 .send-knap:hover:not(:disabled) {
     background: #244a38;
 }
 
+#fortsaet-booking:disabled,
 .send-knap:disabled {
     cursor: wait;
     opacity: .7;

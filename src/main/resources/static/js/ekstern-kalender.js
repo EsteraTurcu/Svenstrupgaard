@@ -100,32 +100,35 @@ function handleDayClick(element) {
     //Choose what element should be pressed in the grid
     const card = element.target.closest(".day");
 
-    const iso = card.dataset.date
+    if (card){
 
-    if (!card || card.disabled || !card.dataset.date) return;
+        const iso = card.dataset.date
 
-    clearMessage();
+        if (!card || card.disabled || !card.dataset.date) return;
 
-    // One day is selected (start = end), so the user can still extend it
-    const oneDaySelected = state.startDate && state.startDate === state.endDate;
+        clearMessage();
 
-    if (oneDaySelected && iso > state.startDate) {
-        if (rangeHasOccupied(state.startDate, iso)) {
-            showMessage("Perioden indeholder en optaget dag. Vælg en anden periode.");
-            state.startDate = iso;   // the clicked day becomes a new one-day selection
-            state.endDate = iso;
+        // One day is selected (start = end), so the user can still extend it
+        const oneDaySelected = state.startDate && state.startDate === state.endDate;
+
+        if (oneDaySelected && iso > state.startDate) {
+            if (rangeHasOccupied(state.startDate, iso)) {
+                showMessage("Perioden indeholder en optaget dag. Vælg en anden periode.");
+                state.startDate = iso;   // the clicked day becomes a new one-day selection
+                state.endDate = iso;
+            } else {
+                state.endDate = iso;     // extend to a range
+            }
         } else {
-            state.endDate = iso;     // extend to a range
+            // Nothing selected, a full range exists, or the click is on/before the start:
+            // the clicked day becomes a new one-day selection
+            state.startDate = iso;
+            state.endDate = iso;
         }
-    } else {
-        // Nothing selected, a full range exists, or the click is on/before the start:
-        // the clicked day becomes a new one-day selection
-        state.startDate = iso;
-        state.endDate = iso;
-    }
 
-    updateSelectionText();
-    calendar.renderCalendar();
+        updateSelectionText();
+        calendar.renderCalendar();
+    }
 }
 
 // Returns selected dates
@@ -162,6 +165,19 @@ function showMessage(text) {
 function clearMessage() {
     message.textContent = "";
 }
+
+document.getElementById("fortsaet-booking").addEventListener("click", () => {
+    const selection = getSelection();
+
+    if (!selection.startDate || !selection.endDate) {
+        showMessage("Vælg dato for anledningen først.");
+        return;
+    }
+
+    sessionStorage.setItem("bookingDates", JSON.stringify(selection));
+    console.log(sessionStorage.getItem("bookingDates"))
+    window.location.href = "opretBooking.html";
+});
 
 
 // Opstart ===========================
