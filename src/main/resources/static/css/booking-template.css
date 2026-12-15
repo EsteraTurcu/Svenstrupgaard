@@ -1,0 +1,287 @@
+/* ==========================================================
+   1. VARIABLES  (same as the landing page, plus two for lines and errors)
+   ========================================================== */
+:root {
+    --green: #243d37;
+    --green-hover: #1a2d28;
+    --text: #1f2a27;
+    --muted: #6b706e;
+    --soft-bg: #f4f6f4;
+    --white: #ffffff;
+    --line: #e2e6e3;
+    --line-strong: #c9d0cc;
+    --error: #a63d2f;
+
+    --edge: calc(4.5vw + 1rem);
+
+    --font-heading: "Cormorant Garamond", Georgia, serif;
+    --font-body: "Inter", Arial, sans-serif;
+}
+
+/* ==========================================================
+   2. RESET + BASE
+   ========================================================== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Without this, a display value on a class would override the hidden attribute */
+[hidden] {
+    display: none !important;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--text);
+    background: var(--white);
+    line-height: 1.6;
+    font-weight: 300;
+}
+
+h1 {
+    font-family: var(--font-heading);
+    font-weight: 300;
+    line-height: 1.1;
+    font-size: clamp(2rem, 3.2vw, 2.75rem);
+    color: var(--green);
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 3px;
+}
+
+/* ==========================================================
+   3. PAGE LAYOUT
+   ========================================================== */
+.booking-side {
+    width: min(calc(100% - 2 * var(--edge)), 60rem);
+    margin-inline: auto;
+    padding-block: 2rem 5rem;
+}
+
+.booking-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1.5rem;
+    margin-block: 2rem 1rem;
+}
+
+.handlinger {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.besked {
+    min-height: 1.6rem;
+    margin-bottom: 1rem;
+    font-weight: 400;
+    color: var(--green);
+}
+
+.besked-fejl {
+    color: var(--error);
+}
+
+/* ==========================================================
+   4. BUTTONS (same look as the landing page)
+   ========================================================== */
+.btn {
+    display: inline-block;
+    padding: 0.85rem 1.75rem;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 400;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btn-dark {
+    background: var(--green);
+    color: var(--white);
+}
+
+.btn-dark:hover {
+    background: var(--green-hover);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--green);
+    border-color: var(--green);
+}
+
+.btn-outline:hover {
+    background: var(--soft-bg);
+}
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+/* Back button styled as the landing page's text link */
+.text-link {
+    display: inline-block;
+    background: none;
+    border: none;
+    font: inherit;
+    font-weight: 400;
+    color: inherit;
+    cursor: pointer;
+}
+
+.text-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+/* ==========================================================
+   5. FIELD GROUPS
+   ========================================================== */
+.gruppe {
+    margin-bottom: 3rem;
+}
+
+/* Created / updated sit last, with extra space above them */
+.gruppe-system {
+    margin-top: 4.5rem;
+    margin-bottom: 0;
+}
+
+.felt {
+    display: grid;
+    grid-template-columns: 12rem 1fr;
+    gap: 1.5rem;
+    align-items: baseline;
+    padding-block: 1rem;
+    border-bottom: 1px solid var(--line);
+}
+
+/* A line above the first row closes each group at the top */
+.gruppe .felt:first-child {
+    border-top: 1px solid var(--line);
+}
+
+/* Label: small uppercase text, like the landing page's eyebrow */
+.felt dt {
+    font-size: 0.8rem;
+    font-weight: 400;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.felt dd {
+    font-size: 1.1rem;
+    overflow-wrap: anywhere;
+}
+
+.gruppe-system .felt dd {
+    font-size: 0.95rem;
+    color: var(--muted);
+}
+
+/* ==========================================================
+   6. MESSAGE BOX (looks like a large text field)
+   ========================================================== */
+.felt[data-felt="kundeBesked"] {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+}
+
+.felt[data-felt="kundeBesked"] .felt-vaerdi {
+    min-height: 9rem;
+    padding: 1.25rem 1.5rem;
+    background: var(--soft-bg);
+    border-radius: 4px;
+    white-space: pre-wrap;
+}
+
+/* In edit mode the textarea is the box, so the wrapper must not draw a second one */
+.felt[data-felt="kundeBesked"] .felt-vaerdi:has(textarea) {
+    min-height: 0;
+    padding: 0;
+    background: none;
+}
+
+.felt[data-felt="kundeBesked"] textarea {
+    max-width: none;
+    min-height: 10rem;
+    resize: vertical;
+}
+
+/* ==========================================================
+   7. EDIT MODE INPUTS
+   ========================================================== */
+.felt input,
+.felt select,
+.felt textarea {
+    width: 100%;
+    max-width: 28rem;
+    padding: 0.7rem 0.9rem;
+    font: inherit;
+    font-weight: 400;
+    color: var(--text);
+    background: var(--white);
+    border: 1px solid var(--line-strong);
+    border-radius: 3px;
+}
+
+.felt input:focus,
+.felt select:focus,
+.felt textarea:focus {
+    outline: 2px solid var(--green);
+    outline-offset: 2px;
+}
+
+.afkrydsning-gruppe {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.75rem;
+}
+
+.afkrydsning-gruppe label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 400;
+}
+
+.afkrydsning-gruppe input {
+    width: auto;
+    accent-color: var(--green);
+}
+
+/* ==========================================================
+   8. MOBILE (screens narrower than 800px)
+   ========================================================== */
+@media (max-width: 800px) {
+    .booking-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .felt {
+        grid-template-columns: 1fr;
+        gap: 0.25rem;
+    }
+
+    .gruppe {
+        margin-bottom: 2rem;
+    }
+
+    .gruppe-system {
+        margin-top: 3rem;
+    }
+}

@@ -9,4 +9,5 @@ public interface BookingApi {
     OptagedeDatoer getOptagedeDatoer();
 
     OpretBookingResponse opretBooking(OpretBookingRequest request);
+
 }

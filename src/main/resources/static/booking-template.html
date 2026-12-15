@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Booking</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/booking-template.css">
+</head>
+<body>
+<main class="booking-side">
+    <button type="button" id="tilbage-knap" class="text-link">← Tilbage til kalender</button>
+
+    <header class="booking-header">
+        <h1 id="booking-titel">Booking</h1>
+
+        <div class="handlinger">
+            <button type="button" id="rediger-knap" class="btn btn-dark" hidden>Rediger</button>
+            <button type="button" id="gem-knap" class="btn btn-dark" hidden>Gem</button>
+            <button type="button" id="annuller-knap" class="btn btn-outline" hidden>Annuller</button>
+        </div>
+    </header>
+
+    <p id="booking-besked" class="besked" role="status"></p>
+
+    <section id="booking-detaljer" hidden>
+        <div id="felter"></div>
+    </section>
+</main>
+
+<script type="module" src="js/booking-template.js"></script>
+</body>
+</html>

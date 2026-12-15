@@ -1,5 +1,6 @@
 import { createCalendar } from "./kalender-viser.js";
 import {toIso} from "./date-helpers.js";
+import {getReadableStatus, getReadableAnledning, formatPrice} from "./render-day-helpers.js";
 
 const TODAY = new Date();
 
@@ -79,9 +80,9 @@ function renderDay(date, isoDate) {
     return card;
 }
 
-// ================================================= RenderDay helpers =================================================
+// ========================= sdfsdf ========================
 
-function getBookingCssClass(status) {
+export function getBookingCssClass(status) {
     switch (status) {
         case "ULAEST":
             return "booking-new";
@@ -94,76 +95,15 @@ function getBookingCssClass(status) {
     }
 }
 
-function getFirstName(name){
+export function getFirstName(name){
     return name.split(" ")[0];
 }
 
 // Kan rettes til så vores Hover på en booking viser bedre info
-function getBookingTitle(booking) {
+export function getBookingTitle(booking) {
     return `${getFirstName(booking.kundeNavn)}, ${getReadableAnledning(booking.anledning)}, ${getReadableStatus(booking.status)}
 Gæster: ${booking.antalGaester}, Værelser: ${booking.antalVaerelser ?? "-"}, Pris: ${formatPrice(booking.aftaltPris)}`;
 }
-
-function getReadableStatus(status){
-    switch (status) {
-        case "ULAEST":
-            return "Ny forespørgsel";
-
-        case "DIALOG":
-            return "Dialog";
-
-        case "AFVENTER_DEPOSITUM":
-            return "Afventer depositum";
-
-        case "DEPOSITUM_MODTAGET":
-            return "Depositum modtaget";
-
-        case "AFVIST":
-            return "Afvist";
-
-        case "ANNULLERET":
-            return "Kunde annulleret";
-
-        default:
-            return status;
-    }
-}
-
-function getReadableAnledning(anledning) {
-    switch (anledning) {
-        case "ANDET":
-            return "Andet";
-        case "BRYLLUP":
-            return "Bryllup";
-        case "FIRMAFEST":
-            return "Firmafest";
-        case "FAMILIEFEST":
-            return "Familiefest";
-        case "POLTERABEND":
-            return "Polterabend";
-        case "KONFIRMATION":
-            return "Konfirmation";
-        case "KONFERENCE":
-            return "Konference";
-        case "FØDSELSDAG":
-            return "Fødselsdag";
-        default:
-            return anledning;
-    }
-}
-
-function formatPrice(price) {
-    if (price == null) {
-        return "-";
-    }
-
-    return new Intl.NumberFormat("da-DK", {
-        style: "currency",
-        currency: "DKK",
-        maximumFractionDigits: 0
-    }).format(price);
-}
-
 
 // ================================================= On click =================================================
 // Selection possibilities, always renders after a selection
@@ -176,8 +116,11 @@ function handleDayClick(element) {
     if (bookingSpan) {
         const bookingID = bookingSpan.dataset.bookingID;
 
-        console.log("BookingID");
-        console.log(bookingID);
+        if (bookingSpan) {
+            const bookingID = bookingSpan.dataset.bookingID;
+            window.location.href = `booking-template.html?id=${bookingID}`;
+            return;
+        }
 
         return
     }
@@ -243,3 +186,11 @@ function clearMessage() {
 }
 
 loadBookings();
+
+// When the page is restored with the back button, the browser shows the old copy without
+// running the script again. This fetches fresh data in that case.
+window.addEventListener("pageshow", (event) => {
+    if (event.persisted) {
+        loadBookings();
+    }
+});

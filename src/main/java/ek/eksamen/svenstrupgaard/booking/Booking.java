@@ -205,4 +205,8 @@ class Booking {
     public void setUpdatedAt(LocalDateTime updatedAt) {
         this.updatedAt = updatedAt;
     }
+
+    public Set<ExtraYdelse> getEkstraYdelser() {
+        return ekstraYdelser;
+    }
 }

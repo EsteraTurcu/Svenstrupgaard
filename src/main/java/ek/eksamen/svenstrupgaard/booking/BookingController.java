@@ -2,13 +2,10 @@ package ek.eksamen.svenstrupgaard.booking;
 
 import ek.eksamen.svenstrupgaard.tempKalender.OptagedeDatoer;
 import jakarta.validation.Valid;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -46,4 +43,15 @@ public class BookingController {
         return service.findBookings();
     }
 
+    @GetMapping("/{id}")
+    BookingDetaljerDTO getBooking(@PathVariable Integer id) {
+        return service.findBooking(id);
+    }
+
+    @PutMapping("/{id}")
+    BookingDetaljerDTO opdaterBooking(@PathVariable Integer id,
+                                      @Valid @RequestBody RedigerBookingRequest request) {
+        return service.opdaterBooking(id, request);
+    }
+    
 }

@@ -2,8 +2,10 @@ package ek.eksamen.svenstrupgaard.booking;
 
 import ek.eksamen.svenstrupgaard.tempKalender.OptagedeDatoer;
 import org.springframework.data.domain.Sort;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -74,6 +76,50 @@ class BookingService implements BookingApi {
         }
 
         return responses;
+    }
+
+    @Transactional(readOnly = true)
+    BookingDetaljerDTO findBooking(Integer id) {
+        Booking booking = repository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Booking findes ikke"));
+
+        return BookingDetaljerDTO.fromEntity(booking);
+    }
+
+    BookingDetaljerDTO opdaterBooking(Integer id, RedigerBookingRequest request) {
+        Booking booking = repository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Booking findes ikke"));
+
+        if (request.datoSlut().isBefore(request.datoStart())) {
+            throw new IllegalArgumentException("Slutdatoen må ikke være før startdatoen.");
+        }
+
+        if (request.status() == BookingStatus.DEPOSITUM_MODTAGET
+                && repository.existsOverlapExcluding(
+                BookingStatus.DEPOSITUM_MODTAGET, id, request.datoStart(), request.datoSlut())) {
+            throw new BookingConflictException(
+                    "Den valgte periode overlapper en optaget booking.");
+        }
+
+        booking.setDatoStart(request.datoStart());
+        booking.setDatoSlut(request.datoSlut());
+        booking.setStatus(request.status());
+        booking.setAnledning(request.anledning());
+        booking.setAntalGaester(request.antalGaester());
+        booking.setAntalVaerelser(request.antalVaerelser());
+        booking.setEkstraYdelser(request.ekstraYdelser() == null
+                ? new HashSet<>()
+                : new HashSet<>(request.ekstraYdelser()));
+        booking.setAftaltPris(request.aftaltPris());
+        booking.setKundeBesked(request.kundeBesked());
+
+        // saveAndFlush writes to the database right now, so @PreUpdate has set updatedAt
+        // before we build the response
+        Booking gemt = repository.saveAndFlush(booking);
+
+        return BookingDetaljerDTO.fromEntity(gemt);
     }
 
     @Override
