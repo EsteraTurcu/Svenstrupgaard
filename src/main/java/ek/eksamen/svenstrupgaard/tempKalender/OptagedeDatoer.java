@@ -5,5 +5,5 @@ import java.util.List;
 
 public record OptagedeDatoer(
         List<LocalDate> optagedeDatoer
-) {
-}
+)
+{}

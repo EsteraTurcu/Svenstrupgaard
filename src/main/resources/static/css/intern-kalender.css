@@ -1,0 +1,97 @@
+/* Internal calendar layout */
+#kalender {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* Internal calendar grid */
+#kalender-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 6px;
+    width: 100%;
+}
+
+#kalender-container {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+}
+
+/* Calendar day */
+.day {
+    min-height: 110px;
+    min-width: 0;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 5px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background: #fff;
+    cursor: pointer;
+
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 3px;
+
+    overflow: hidden;
+}
+
+.day:hover:not(:disabled) {
+    background: #eef;
+}
+
+/* Date number */
+.day-number {
+    font-size: 0.9rem;
+    font-weight: bold;
+    text-align: left;
+}
+
+.day-header {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.today-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #2563eb;
+    flex-shrink: 0;
+}
+
+/* One booking */
+.booking {
+    display: block;
+    padding: 2px 4px;
+    border-radius: 3px;
+    font-size: 0.7rem;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* ULAEST */
+.booking-new {
+    background: #dcfce7;
+    color: #166534;
+}
+
+/* DEPOSITUM_MODTAGET */
+.booking-confirmed {
+    background: #fee2e2;
+    color: #991b1b;
+    /*background: #fef3c7;
+    color: #92400e;*/
+}
+
+/* Other statuses */
+.booking-pending {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
