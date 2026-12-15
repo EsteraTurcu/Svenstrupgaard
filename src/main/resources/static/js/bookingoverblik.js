@@ -11,9 +11,25 @@ function visBookinger(list){
     bookingList.innerHTML="";
     list.forEach(booking=>{
         const li=document.createElement("li");
-        li.textContent=booking.kundeNavn+" | "+formatTekst(booking.status)+" | "
-            +formatTekst(booking.anledning)+" | "+ booking.aftaltPris+ " | "
-            +booking.antalGaester + " | "+ formatDato(booking.datoStart) + " | "+booking.kundeEmail;
+        li.className="booking-grid booking-row";
+
+        const values=[
+            ["Navn", booking.kundeNavn],
+            ["Status", formatTekst(booking.status)],
+            ["Anledning", formatTekst(booking.anledning)],
+            ["Aftalt pris", booking.aftaltPris],
+            ["Gæster", booking.antalGaester],
+            ["Dato", formatDato(booking.datoStart)],
+            ["Email", booking.kundeEmail]
+        ];
+
+        values.forEach(([label, value])=>{
+            const cell=document.createElement("span");
+            cell.dataset.label=label;
+            cell.textContent=value == null ? "" : value;
+            if(label==="Status") cell.className="booking-status";
+            li.appendChild(cell);
+        });
 
         bookingList.appendChild(li);
     });
