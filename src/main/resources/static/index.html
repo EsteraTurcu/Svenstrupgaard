@@ -3,15 +3,137 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Svenstrupgaard</title>
+    <title>Svendstrupgård – Fester &amp; ophold</title>
+
+    <!-- Fonts: Cormorant Garamond (headings) and Inter (body text) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+<!-- skdjfksjhdf -->
+<!-- HEADER (static, scrolls away with the page) -->
+<header class="site-header inset">
+    <a class="logo" href="#">Svendstrupgård</a>
+
+    <nav class="site-nav">
+        <a href="#pakker">Pakker</a>
+        <a href="#kontakt">Kontakt</a>
+        <button class="btn btn-dark js-book" type="button">Book</button>
+    </nav>
+</header>
+
 <main>
-    <h1>Svenstrupgaard</h1>
-    <p>Planlæg dit arrangement hos os.</p>
-    <p><a href="opretBooking.html">Opret booking</a></p>
-    <p><a href="ekstern-kalender.html">Se kalender</a></p>
-    <p><a href="intern-kalender.html">Intern kalender</a></p>
+
+    <!-- HERO -->
+    <section class="hero wide">
+        <img class="hero-img" src="images/hero.jpg" alt="Hovedbygningen på Svendstrupgård set fra gårdspladsen">
+
+        <div class="hero-content">
+            <div class="hero-text">
+                <p class="eyebrow">Svendstrupgård · Fester &amp; ophold</p>
+                <h1>Store øjeblikke.<br>Helt ned på jorden.</h1>
+                <p class="hero-lead">Et sted at samles. Med plads til festen, nærværet og roen bagefter.</p>
+                <button class="btn btn-light js-book" type="button">Find en ledig dato</button>
+            </div>
+
+            <p class="hero-tagline">På landet. Tæt på hinanden.</p>
+        </div>
+    </section>
+
+    <!-- SMALL INFO SECTION -->
+    <section class="intro inset">
+        <div class="intro-heading">
+            <p class="eyebrow">Velkommen til Svendstrupgård</p>
+            <h2>Rammer om det,<br>der betyder noget.</h2>
+        </div>
+
+        <div class="intro-text">
+            <p>
+                Saml dem, du holder af, i rolige omgivelser på landet. Svendstrupgård danner
+                rammen om livets store begivenheder med festlokale, mulighed for overnatning
+                og naturen lige udenfor.
+            </p>
+            <p>Her er plads til at være sammen — og tid til at blive lidt længere.</p>
+        </div>
+    </section>
+
+    <!-- FACILITIES SECTION -->
+    <section class="features inset" id="pakker">
+
+        <!-- Feature 1: image left, text right -->
+        <article class="feature">
+            <img class="feature-img" src="images/festlokale.jpg" alt="Festlokalet med langborde, træspær og en stor lysekrone">
+            <div class="feature-text">
+                <p class="eyebrow">01 / Festlokalet</p>
+                <h2>Et særligt sted<br>at fejre livet</h2>
+                <p>
+                    Et festlokale med karakter og plads til jeres egen fortælling. Lad de landlige
+                    rammer sætte stemningen for en dag, der føles helt som jer.
+                </p>
+                <p class="note">Historie og opførelsesår tilføjes</p>
+                <a class="text-link" href="#">Udforsk festlokalet →</a>
+            </div>
+        </article>
+
+        <!-- Feature 2: text left, image right (reversed) -->
+        <article class="feature feature--reverse">
+            <img class="feature-img" src="images/lejlighed.jpg" alt="Soveværelse med lyse farver og udsigt over markerne">
+            <div class="feature-text">
+                <p class="eyebrow">02 / Lejlighederne</p>
+                <h2>Bliv lidt længere</h2>
+                <p>
+                    Gør festen til et ophold. Med en lejlighed på gården kan I og jeres gæster nyde
+                    aftenen og vågne op i rolige omgivelser næste morgen.
+                </p>
+                <p class="note">Overnatning i forbindelse med jeres arrangement</p>
+                <a class="text-link" href="#">Se muligheder for overnatning →</a>
+            </div>
+        </article>
+
+        <!-- Feature 3: image left, text right -->
+        <article class="feature">
+            <img class="feature-img" src="images/omgivelser.jpg" alt="Grusvej gennem grønne marker med et hvidt hus i det fjerne">
+            <div class="feature-text">
+                <p class="eyebrow">03 / Omgivelserne</p>
+                <h2>Langt fra hverdagens<br>støj. Tæt på naturen.</h2>
+                <p>
+                    Åbne vidder, frisk luft og god afstand til byens tempo. Her på landet bliver
+                    omgivelserne en del af oplevelsen — før, under og efter festen.
+                </p>
+                <p class="note">Ro og nærvær på landet</p>
+                <a class="text-link" href="#">Oplev omgivelserne →</a>
+            </div>
+        </article>
+    </section>
+
+    <!-- RETURNING BOOK SECTION -->
+    <section class="cta wide">
+        <div class="cta-text">
+            <h2>Skal jeres næste kapitel begynde her?</h2>
+            <p>Find en ledig dato og tag det første skridt mod jeres arrangement.</p>
+        </div>
+        <button class="btn btn-dark js-book" type="button">Se ledige datoer</button>
+    </section>
+
 </main>
+
+<!-- FOOTER -->
+<footer class="site-footer inset" id="kontakt">
+    <div>
+        <a class="logo" href="#">Svendstrupgård</a>
+        <p class="footer-tagline">Fester, ophold og nærvær på landet</p>
+    </div>
+
+    <nav class="footer-nav">
+        <a href="#pakker">Pakker</a>
+        <a href="#kontakt">Kontakt</a>
+        <a href="#" class="js-book">Book</a>
+    </nav>
+</footer>
+
+<script src="js/main.js"></script>
 </body>
 </html>
