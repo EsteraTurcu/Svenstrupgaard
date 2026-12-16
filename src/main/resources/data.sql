@@ -2,7 +2,7 @@
 -- Test Customers
 -- =========================
 
-INSERT INTO kunde (navn, email, telefon_nr)
+INSERT IGNORE INTO kunde (navn, email, telefon_nr)
 VALUES
     ('Anders Jensen', 'anders.jensen@example.dk', '20123456'),
     ('Maria Nielsen', 'maria.nielsen@example.dk', '22334455'),
@@ -22,7 +22,7 @@ VALUES
 -- Test Bookings
 -- =========================
 
-INSERT INTO booking (
+INSERT IGNORE INTO booking (
     kunde_id,
     dato_start,
     dato_slut,
