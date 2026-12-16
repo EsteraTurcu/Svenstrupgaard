@@ -225,8 +225,7 @@ src/main/resources/
 │   │   ├── ekstern-kalender.js, intern-kalender.js,
 │   │   │   opretBooking.js, bookingoverblik.js,
 │   │   │   booking-template.js               ét script pr. side
-│   │   └── date-helpers.js, render-day-helpers.js,
-│   │       DataCaller.js                     fælles hjælpefunktioner
+│   │   └── date-helpers.js, render-day-helpers.js
 │   └── images/
 ├── application.properties
 └── data.sql                          mock-data

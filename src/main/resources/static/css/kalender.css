@@ -1,4 +1,7 @@
-#kalender { max-width: 420px; font-family: sans-serif; }
+#kalender {
+    width: 100%;
+    margin: 20px 0;
+}
 
 /* Header with arrows and title */
 #kalender-header {
@@ -62,3 +65,32 @@
 /* Message and picker */
 #kalender-besked { color: #b00020; min-height: 1.2em; }
 
+#kalender-vaelger select {
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid #cbd6ce;
+    border-radius: 6px;
+    background: #fff;
+    color: #23332d;
+    font: inherit;
+    cursor: pointer;
+}
+
+#kalender-vaelger {
+    display: flex;
+    gap: 12px;
+    margin: 0 auto 12px;
+    max-width: 50%;
+    align-items: center;
+}
+#kalender-vaelger[hidden] {
+    display: none;
+}
+
+#vaelg-maaned {
+    flex: 2;
+}
+
+#vaelg-aar {
+    flex: 1;
+}

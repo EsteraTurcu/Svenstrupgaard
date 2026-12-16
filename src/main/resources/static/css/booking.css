@@ -66,29 +66,10 @@ h1, h2 {
     margin-top: 0;
 }
 
-#kalender {
-    max-width: 420px;
-    margin: 20px auto;
-}
+
 
 #kalender-titel {
     color: #23332d;
-}
-
-.dato-valg {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px 32px;
-    padding-top: 8px;
-}
-
-.dato-valg p {
-    margin: 0;
-}
-
-.dato-valg strong {
-    margin-left: 6px;
-    color: #315d49;
 }
 
 .formular-grid {

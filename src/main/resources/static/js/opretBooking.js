@@ -53,7 +53,9 @@ bookingForm.addEventListener("submit", async (event) => {
         // window.addBookedDates(startDate, endDate); // Vi skal ikke gøre datoen optaget endnu
         bookingMessage.className = "succes";
         bookingMessage.textContent =
-            `Tak! Din bookingforespørgsel nr. ${booking.bookingID} er sendt. Vi kontakter dig snarest.`;
+            `Tak! Din forespørgsel. Vi kontakter på dig på mail snarest.`;
+        //bookingMessage.textContent =
+        //    `Tak! Din bookingforespørgsel nr. ${booking.bookingID} er sendt. Vi kontakter dig snarest.`;
         bookingForm.reset();
     } catch (error) {
         console.error("Kunne ikke oprette booking:", error);

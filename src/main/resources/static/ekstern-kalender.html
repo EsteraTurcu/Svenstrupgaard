@@ -9,25 +9,37 @@
 
 </head>
 <body>
-    <div id="kalender"> <!-- Dette er den del der skal over i formularen -->
-        <div id="kalender-header">
-            <button type="button" id="kalender-forrige" aria-label="Forrige måned">&#8249;</button>
-            <button type="button" id="kalender-titel"></button>
-            <button type="button" id="kalender-naeste" aria-label="Næste måned">&#8250;</button>
-        </div>
+    <main class="booking-side">
+        <a class="tilbage-link" href="index.html">Til forsiden</a>
+        <header class="side-header">
+            <p class="overlinje">Svenstrupgaard</p>
+            <h1>Find en dag</h1>
+            <p>Hvornår vil du gerne afholde arrangement.</p>
+        </header>
 
-        <div id="kalender-vaelger" hidden>
-            <select id="vaelg-maaned"></select>
-            <select id="vaelg-aar"></select>
-        </div>
+        <section class="booking-panel" aria-labelledby="kalender-overskrift">
+            <div id="kalender"> <!-- Dette er den del der skal over i formularen -->
+                <div id="kalender-header">
+                    <button type="button" id="kalender-forrige" aria-label="Forrige måned">&#8249;</button>
+                    <button type="button" id="kalender-titel"></button>
+                    <button type="button" id="kalender-naeste" aria-label="Næste måned">&#8250;</button>
+                </div>
 
-        <div id="kalender-ugedage"></div>
-        <div id="kalender-grid"></div>
-        <p id="kalender-besked" role="alert"></p>
-        <p>Startdato: <span id="start-text">-</span></p>
-        <p>Slutdato: <span id="slut-text">-</span></p>
-        <button type="button" id="fortsaet-booking">Fortsæt til booking</button>
-    </div>
+                <div id="kalender-vaelger" hidden>
+                    <select id="vaelg-maaned"></select>
+                    <select id="vaelg-aar"></select>
+                </div>
+
+                <div id="kalender-ugedage"></div>
+                <div id="kalender-grid"></div>
+                <p id="kalender-besked" role="alert"></p>
+                <p>Startdato: <span id="start-text">-</span></p>
+                <p>Slutdato: <span id="slut-text">-</span></p>
+                <button type="button" id="fortsaet-booking">Fortsæt til booking</button>
+            </div>
+        </section>
+    </main>
+
     <script type=module src="js/ekstern-kalender.js"></script>
 </body>
 </html>
