@@ -18,6 +18,32 @@ Projektet er lavet som eksamensprojekt i softwareudvikling for kunden Svenstrupg
 - [Videre udvikling](#videre-udvikling)
 - [Udviklingsteam](#udviklingsteam)
 
+## Run it
+
+You need:
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/)
+- Docker Compose
+
+Run the following commands from the project's root directory:
+
+```bash
+docker compose up -d --build
+```
+
+This builds the application image using the Dockerfile and starts the application together with its MySQL database.
+
+Open the application at **http://localhost:8090**.
+
+| Action | Command |
+|---|---|
+| Start the application | `docker compose up -d --build` |
+| Stop the application | `docker compose down` |
+| Start again | `docker compose up -d` |
+| View logs | `docker compose logs -f` |
+| Stop and delete containers and database volume | `docker compose down -v` |
+
+**Note:** The `-v` option deletes the database volume and all stored database data.
+
 ## Funktioner
 
 ### Brugersiden (gæster)
