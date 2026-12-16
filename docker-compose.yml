@@ -23,9 +23,9 @@ services:
     restart: unless-stopped
 
     environment:
-      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/svenstrupgaard
-      SPRING_DATASOURCE_USERNAME: user
-      SPRING_DATASOURCE_PASSWORD: root
+      DB_URL: jdbc:mysql://mysql:3306/svenstrupgaard
+      DB_USERNAME: user
+      DB_PASSWORD: root
     ports:
       - "127.0.0.1:8090:8080"
 
