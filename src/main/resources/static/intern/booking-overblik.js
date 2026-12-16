@@ -1,11 +1,22 @@
 import { formatEnumToText } from "../shared/text-formater.js";
+import { getStatusOptions, getAnledningsOptions, createOptions } from "../shared/options-helper.js";
 
 let bookings=[];
+
+const filterAnledning = document.getElementById("filter-anledning");
+const filterStatus = document.getElementById("filter-status");
 
 async  function fetchBookinger(){
     const  response= await fetch("/api/bookinger/bookinger");
     bookings= await response.json();
     visBookinger(bookings);
+}
+
+function initializePage(){
+
+    createOptions(getAnledningsOptions(), filterAnledning)
+
+    createOptions(getStatusOptions(), filterStatus)
 }
 
 function visBookinger(list){
@@ -76,3 +87,4 @@ document.getElementById("filter-dato").addEventListener("change", filterBookinge
 document.getElementById("filter-service").addEventListener("input", filterBookinger);
 
 fetchBookinger();
+initializePage();

@@ -1,6 +1,23 @@
+import {
+    getEkstraYdelserOptions,
+    getAnledningsOptions,
+    createOptions,
+    createCheckboxes
+} from "../shared/options-helper.js";
+
 const bookingForm = document.getElementById("booking-form");
 const bookingMessage = document.getElementById("booking-besked");
 const submitButton = bookingForm.querySelector('button[type="submit"]');
+
+const anledningsSelectElement = document.getElementById("booking-anlednings");
+const ekstraYdelserField = document.getElementById("booking-ekstra-ydelser");
+
+function initializePage(){
+    createOptions(getAnledningsOptions(), anledningsSelectElement)
+    createCheckboxes(getEkstraYdelserOptions(), ekstraYdelserField, "ekstraYdelser")
+}
+
+initializePage()
 
 bookingForm.addEventListener("submit", async (event) => {
     event.preventDefault();

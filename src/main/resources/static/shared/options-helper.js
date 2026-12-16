@@ -1,3 +1,5 @@
+import {formatEnumToText} from "./text-formater.js";
+
 export function getStatusOptions(){
     const STATUS_FALLBACK = ["ULAEST", "DIALOG", "AFVENTER_DEPOSITUM", "DEPOSITUM_MODTAGET", "AFVIST", "ANNULLERET"];
     //TODO hent det rigtigte data..
@@ -17,4 +19,36 @@ export function getEkstraYdelserOptions(){
     //TODO hent det rigtigte data..
 
     return EKSTRA_FALLBACK;
+}
+
+export function createOptions(options, selectElement){
+
+    options.forEach(optionEnum => {
+        const optionElem = document.createElement("option");
+        optionElem.value = optionEnum;
+        optionElem.textContent = formatEnumToText(optionEnum);
+
+        selectElement.appendChild(optionElem);
+    })
+}
+
+export function createCheckboxes(options, fieldsetElement, name){
+    options.forEach(option => {
+        const label = document.createElement("label");
+        const labelText = document.createTextNode(" " + formatEnumToText(option));
+
+        const inputElem = document.createElement("input");
+        inputElem.type = "checkbox";
+        inputElem.name = name;
+        inputElem.value = option;
+
+        label.appendChild(inputElem);
+        label.appendChild(labelText);
+
+        fieldsetElement.appendChild(label);
+    })
+
+
+
+
 }

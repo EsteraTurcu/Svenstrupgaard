@@ -32,16 +32,8 @@
                         <input name="kundeTelefon" type="tel" maxlength="20" autocomplete="tel" required>
                     </label>
                     <label>Anledning
-                        <select name="anledning" required>
+                        <select id="booking-anlednings" name="anledning" required>
                             <option value="">Vælg anledning</option>
-                            <option value="BRYLLUP">Bryllup</option>
-                            <option value="FIRMAFEST">Firmafest</option>
-                            <option value="FAMILIEFEST">Familiefest</option>
-                            <option value="POLTERABEND">Polterabend</option>
-                            <option value="KONFIRMATION">Konfirmation</option>
-                            <option value="KONFERENCE">Konference</option>
-                            <option value="FØDSELSDAG">Fødselsdag</option>
-                            <option value="ANDET">Andet</option>
                         </select>
                     </label>
                     <label>Antal gæster
@@ -53,12 +45,8 @@
                     <label class="fuld-bredde">Besked <span class="valgfri">(valgfrit)</span>
                         <textarea name="kundeBesked" maxlength="1000" rows="4" placeholder="Fortæl gerne mere om jeres arrangement"></textarea>
                     </label>
-                    <fieldset class="fuld-bredde ekstra-ydelser">
+                    <fieldset id="booking-ekstra-ydelser" class="fuld-bredde ekstra-ydelser">
                         <legend>Ekstra ydelser <span class="valgfri">(valgfrit)</span></legend>
-                        <label><input type="checkbox" name="ekstraYdelser" value="OPPYNTNING"> Oppyntning</label>
-                        <label><input type="checkbox" name="ekstraYdelser" value="BORDDAEKNING"> Borddækning</label>
-                        <label><input type="checkbox" name="ekstraYdelser" value="BLOMSTER"> Blomster</label>
-                        <label><input type="checkbox" name="ekstraYdelser" value="RENGOERING"> Rengøring</label>
                     </fieldset>
                 </div>
                 <button class="send-knap" type="submit">Send bookingforespørgsel</button>
@@ -66,6 +54,6 @@
             </section>
         </form>
     </main>
-    <script src="opret-booking.js"></script>
+    <script type=module src="opret-booking.js"></script>
 </body>
 </html>
