@@ -24,7 +24,7 @@ services:
       retries: 10
 
   app:
-    build: ghcr.io/esteraturcu/svenstrupgaard:latest
+    build: .
 
     restart: unless-stopped
 
