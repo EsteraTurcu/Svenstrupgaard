@@ -1,6 +1,7 @@
 import { createCalendar } from "../shared/kalender-viser.js";
 import {toIso} from "../shared/date-helpers.js";
 import {formatEnumToText, formatPrice} from "../shared/text-formater.js";
+import { getBookingCssClass } from "../shared/options-helper.js";
 
 const TODAY = new Date();
 
@@ -82,25 +83,12 @@ function renderDay(date, isoDate) {
 
 // ========================= sdfsdf ========================
 
-export function getBookingCssClass(status) {
-    switch (status) {
-        case "ULAEST":
-            return "booking-new";
-
-        case "DEPOSITUM_MODTAGET":
-            return "booking-confirmed";
-
-        default:
-            return "booking-pending";
-    }
-}
-
-export function getFirstName(name){
+function getFirstName(name){
     return name.split(" ")[0];
 }
 
 // Kan rettes til så vores Hover på en booking viser bedre info
-export function getBookingTitle(booking) {
+function getBookingTitle(booking) {
     return `${getFirstName(booking.kundeNavn)}, ${formatEnumToText(booking.anledning)}, ${formatEnumToText(booking.status)}
 Gæster: ${booking.antalGaester}, Værelser: ${booking.antalVaerelser ?? "-"}, Pris: ${formatPrice(booking.aftaltPris)}`;
 }
