@@ -1,3 +1,5 @@
+import { formatEnumToText } from "../shared/text-formater.js";
+
 let bookings=[];
 
 async  function fetchBookinger(){
@@ -15,8 +17,8 @@ function visBookinger(list){
 
         const values=[
             ["Navn", booking.kundeNavn],
-            ["Status", formatTekst(booking.status)],
-            ["Anledning", formatTekst(booking.anledning)],
+            ["Status", formatEnumToText(booking.status)],
+            ["Anledning", formatEnumToText(booking.anledning)],
             ["Aftalt pris", booking.aftaltPris],
             ["Gæster", booking.antalGaester],
             ["Dato", formatDato(booking.datoStart)],
@@ -55,7 +57,7 @@ function filterBookinger(){
         const matchService =!service ||(booking.service &&
             booking.service.toLowerCase().includes(service));
 
-        return matchAnledning&&matchNavn&&matchStatus&&matchDato&&matchService;
+        return matchAnledning && matchNavn && matchStatus && matchDato && matchService;
     });
     visBookinger(filtred);
 }
@@ -66,11 +68,6 @@ function formatDato(isoDato){
     return `${dag}/${maaned}/${aar}`;
 }
 
-function formatTekst(tekst){
-    if(!tekst) return "";
-    const renTekst=tekst.toLowerCase().replace("_","");
-    return renTekst.charAt(0).toUpperCase() + renTekst.slice(1);
-}
 
 document.getElementById("filter-anledning").addEventListener("click", filterBookinger);
 document.getElementById("filter-navn").addEventListener("input", filterBookinger);

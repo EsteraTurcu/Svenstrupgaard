@@ -1,5 +1,6 @@
-import { toDanish } from "./date-helpers.js";
-import { getReadableStatus, getReadableAnledning, formatPrice } from "./render-day-helpers.js";
+import { toDanish } from "../shared/date-helpers.js";
+import { formatEnumToText, formatPrice } from "../shared/text-formater.js";
+import { getStatusOptions, getAnledningsOptions, getEkstraYdelserOptions } from "../shared/options-helper.js";
 
 const title = document.getElementById("booking-titel");
 const message = document.getElementById("booking-besked");
@@ -17,10 +18,9 @@ const state = {
 };
 
 // The choices in the dropdowns and checkboxes. They must match the Java enums exactly.
-const STATUS_OPTIONS = ["ULAEST", "DIALOG", "AFVENTER_DEPOSITUM", "DEPOSITUM_MODTAGET", "AFVIST", "ANNULLERET"];
-const ANLEDNING_OPTIONS = ["ANDET", "BRYLLUP", "FIRMAFEST", "FAMILIEFEST", "POLTERABEND", "KONFIRMATION", "KONFERENCE", "FØDSELSDAG"];
-// TODO: replace with the constants of your ExtraYdelse enum
-const EXTRA_YDELSE_OPTIONS = ["EKSEMPEL_1", "EKSEMPEL_2"];
+const STATUS_OPTIONS = getStatusOptions();
+const ANLEDNING_OPTIONS = getAnledningsOptions();
+const EXTRA_YDELSE_OPTIONS = getEkstraYdelserOptions();
 
 // One entry per field. "group" decides which block of the page the field is in,
 // and "edit" is only there for fields that can be edited.
@@ -31,10 +31,10 @@ const FIELDS = [
 
     { group: "periode",     key: "datoStart",      label: "Startdato",       format: toDanish, edit: { type: "date" } },
     { group: "periode",     key: "datoSlut",       label: "Slutdato",        format: toDanish, edit: { type: "date" } },
-    { group: "periode",     key: "status",         label: "Status",          format: getReadableStatus, edit: { type: "select", options: STATUS_OPTIONS } },
+    { group: "periode",     key: "status",         label: "Status",          format: formatEnumToText, edit: { type: "select", options: STATUS_OPTIONS } },
     { group: "periode",     key: "aftaltPris",     label: "Aftalt pris",     format: formatPrice, edit: { type: "number", min: 0, step: "0.01" } },
 
-    { group: "arrangement", key: "anledning",      label: "Anledning",       format: getReadableAnledning, edit: { type: "select", options: ANLEDNING_OPTIONS } },
+    { group: "arrangement", key: "anledning",      label: "Anledning",       format: formatEnumToText, edit: { type: "select", options: ANLEDNING_OPTIONS } },
     { group: "arrangement", key: "antalGaester",   label: "Antal gæster",    format: showText, edit: { type: "number", min: 1 } },
     { group: "arrangement", key: "antalVaerelser", label: "Antal værelser",  format: showText, edit: { type: "number", min: 0 } },
     { group: "arrangement", key: "ekstraYdelser",  label: "Ekstra ydelser",  format: showList, edit: { type: "checkboxes", options: EXTRA_YDELSE_OPTIONS } },

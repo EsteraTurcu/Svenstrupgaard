@@ -1,6 +1,6 @@
-import { createCalendar } from "./kalender-viser.js";
-import {toIso} from "./date-helpers.js";
-import {getReadableStatus, getReadableAnledning, formatPrice} from "./render-day-helpers.js";
+import { createCalendar } from "../shared/kalender-viser.js";
+import {toIso} from "../shared/date-helpers.js";
+import {formatEnumToText, formatPrice} from "../shared/text-formater.js";
 
 const TODAY = new Date();
 
@@ -101,7 +101,7 @@ export function getFirstName(name){
 
 // Kan rettes til så vores Hover på en booking viser bedre info
 export function getBookingTitle(booking) {
-    return `${getFirstName(booking.kundeNavn)}, ${getReadableAnledning(booking.anledning)}, ${getReadableStatus(booking.status)}
+    return `${getFirstName(booking.kundeNavn)}, ${formatEnumToText(booking.anledning)}, ${formatEnumToText(booking.status)}
 Gæster: ${booking.antalGaester}, Værelser: ${booking.antalVaerelser ?? "-"}, Pris: ${formatPrice(booking.aftaltPris)}`;
 }
 

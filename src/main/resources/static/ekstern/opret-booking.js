@@ -53,7 +53,7 @@ bookingForm.addEventListener("submit", async (event) => {
         // window.addBookedDates(startDate, endDate); // Vi skal ikke gøre datoen optaget endnu
         bookingMessage.className = "succes";
         bookingMessage.textContent =
-            `Tak! Din forespørgsel. Vi kontakter på dig på mail snarest.`;
+            `Tak! Din forespørgsel er sendt. Vi kontakter på dig snarest.`;
         //bookingMessage.textContent =
         //    `Tak! Din bookingforespørgsel nr. ${booking.bookingID} er sendt. Vi kontakter dig snarest.`;
         bookingForm.reset();

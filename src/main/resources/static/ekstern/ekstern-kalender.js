@@ -1,5 +1,5 @@
-import { createCalendar } from "./kalender-viser.js";
-import * as dateHelpers from "./date-helpers.js";
+import { createCalendar } from "../shared/kalender-viser.js";
+import * as dateHelpers from "../shared/date-helpers.js";
 
 // Constants and limits ====================
 
@@ -176,7 +176,7 @@ document.getElementById("fortsaet-booking").addEventListener("click", () => {
 
     sessionStorage.setItem("bookingDates", JSON.stringify(selection));
     console.log(sessionStorage.getItem("bookingDates"))
-    window.location.href = "opretBooking.html";
+    window.location.href = "opret-booking.html";
 });
 
 

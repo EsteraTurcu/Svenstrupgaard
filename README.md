@@ -217,16 +217,23 @@ src/main/java/ek/eksamen/svenstrupgaard/
 └── tempKalender/                     svar til den eksterne kalender (OptagedeDatoer)
 
 src/main/resources/
-├── static/                           frontend
-│   ├── *.html                            siderne (se Sider)
-│   ├── css/                              style, kalender, intern-kalender, booking, booking-template
-│   ├── js/
-│   │   ├── kalender-viser.js                 fælles kalender, bruges af den eksterne og den interne
-│   │   ├── ekstern-kalender.js, intern-kalender.js,
-│   │   │   opretBooking.js, bookingoverblik.js,
-│   │   │   booking-template.js               ét script pr. side
-│   │   └── date-helpers.js, render-day-helpers.js
-│   └── images/
+├── static/                              frontend
+│   ├── index.html                       forsiden
+│   │
+│   ├── ekstern/                         eksterne sider
+│   │   ├── ekstern-kalender (.html .js)
+│   │   ├── opret-booking (.html .js)
+│   │
+│   ├── intern/                          interne administrationssider
+│   │   ├── intern-kalender (.html .js .css)
+│   │   ├── booking-overblik (.html .js .css)
+│   │   ├── booking-template (.html .js .css)
+│   │
+│   └── shared/                         fælles ressourcer
+│       ├── css/                         fælles CSS
+│       ├── date-helpers.js               dato-hjælpefunktioner
+│       ├── kalender-viser.js             fælles kalenderfunktionalitet
+│       └── text-formater.js         hjælpefunktioner til rendering af kalenderdage
 ├── application.properties
 └── data.sql                          mock-data
 ```
